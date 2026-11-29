@@ -1,0 +1,11 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<h1>داشبورد</h1>
+<div class="stats">
+  <div class="stat"><b>{{ users }}</b><span>کل اعضا</span></div>
+  <div class="stat"><b>{{ pending }}</b><span>در انتظار</span></div>
+  <div class="stat"><b>{{ active }}</b><span>فعال</span></div>
+  <div class="stat"><b>{{ movies }}</b><span>فیلم‌ها</span></div>
+  <div class="stat"><b>{{ pays }}</b><span>رسید باز</span></div>
+</div>
+{% endblock %}

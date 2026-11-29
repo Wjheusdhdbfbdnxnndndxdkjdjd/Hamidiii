@@ -1,0 +1,28 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<h1>{{ u.username }}</h1>
+<p class="sub">وضعیت: {{ u.status }} — {{ u.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+<form method="post" action="{{ url_for('admin.member_status', uid=u.id) }}" class="form" style="max-width:440px">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>وضعیت<select name="status">{% for s in ['pending','active','rejected'] %}
+    <option value="{{ s }}" {{ 'selected' if u.status==s }}>{{ s }}</option>{% endfor %}</select></label>
+  <label>یادداشت<input name="note" value="{{ u.note }}"></label>
+  <button class="btn btn-primary">ذخیره</button>
+</form>
+<h2 class="row-t" style="margin-top:22px">رسیدها</h2>
+<table class="table">
+  <tr><th>مبلغ</th><th>کد</th><th>وضعیت</th><th>رسید</th><th></th></tr>
+  {% for p in u.payments %}
+  <tr><td>{{ '{:,}'.format(p.amount) }}</td><td>{{ p.code }}</td><td>{{ p.status }}</td>
+    <td><a href="{{ url_for('admin.receipt', pid=p.id) }}" target="_blank">دیدن</a></td>
+    <td class="actions">
+      <form method="post" action="{{ url_for('admin.pay_review', pid=p.id, action='approve') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-primary">تأیید</button></form>
+      <form method="post" action="{{ url_for('admin.pay_review', pid=p.id, action='reject') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-ghost">رد</button></form>
+    </td></tr>
+  {% else %}<tr><td colspan="5">رسیدی نیست.</td></tr>{% endfor %}
+</table>
+{% endblock %}

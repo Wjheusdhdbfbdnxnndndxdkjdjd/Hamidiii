@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<h1>{{ 'ویرایش' if m else 'افزودن فیلم' }}</h1>
+<form method="post" enctype="multipart/form-data" class="form" style="max-width:620px">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>عنوان<input name="title" required value="{{ m.title if m else '' }}"></label>
+  <label>توضیحات<textarea name="description" rows="5">{{ m.description if m else '' }}</textarea></label>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+    <label>سال<input name="year" type="number" value="{{ m.year if m else '' }}"></label>
+    <label>دقیقه<input name="duration" type="number" value="{{ m.duration if m else '' }}"></label>
+    <label>کیفیت<select name="quality">{% for q in ['HD','FHD','4K'] %}
+      <option {{ 'selected' if m and m.quality==q }}>{{ q }}</option>{% endfor %}</select></label>
+  </div>
+  <label>امتیاز<input name="rating" type="number" step="0.1" max="10" value="{{ m.rating if m else 0 }}"></label>
+  <label>دسته<select name="category_id">{% for c in cats %}
+    <option value="{{ c.id }}" {{ 'selected' if m and m.category_id==c.id }}>{{ c.name }}</option>{% endfor %}</select></label>
+  <label>پوستر {{ '(خالی = بدون تغییر)' if m }}<input type="file" name="poster" accept="image/*"></label>
+  <label>ویدیو {{ '(خالی = بدون تغییر)' if m }}<input type="file" name="video" accept="video/*"></label>
+  <label><span><input type="checkbox" name="featured" {{ 'checked' if m and m.featured }}> بنر ویژه</span></label>
+  <label><span><input type="checkbox" name="published" {{ 'checked' if not m or m.published }}> منتشر شده</span></label>
+  <button class="btn btn-primary">ذخیره</button>
+</form>
+{% endblock %}

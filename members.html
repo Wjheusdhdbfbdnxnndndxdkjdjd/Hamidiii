@@ -1,0 +1,19 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<h1>اعضا</h1>
+<form method="get" class="form" style="display:flex;gap:8px;margin:12px 0;max-width:520px">
+  <input name="q" value="{{ q }}" placeholder="نام کاربری">
+  <select name="status"><option value="">همه</option>
+    <option value="pending" {{ 'selected' if st=='pending' }}>در انتظار</option>
+    <option value="active" {{ 'selected' if st=='active' }}>فعال</option>
+    <option value="rejected" {{ 'selected' if st=='rejected' }}>رد</option></select>
+  <button class="btn btn-ghost">فیلتر</button>
+</form>
+<table class="table">
+  <tr><th>کاربر</th><th>وضعیت</th><th>ثبت‌نام</th><th></th></tr>
+  {% for u in users %}
+  <tr><td>{{ u.username }}</td><td>{{ u.status }}</td><td>{{ u.created_at.strftime('%Y-%m-%d') }}</td>
+    <td><a class="btn btn-ghost" href="{{ url_for('admin.member', uid=u.id) }}">بررسی</a></td></tr>
+  {% endfor %}
+</table>
+{% endblock %}

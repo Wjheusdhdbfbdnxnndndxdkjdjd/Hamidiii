@@ -1,0 +1,14 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="auth">
+  <h1>ورود مدیر</h1>
+  <p class="sub">مسیر خصوصی</p>
+  <form method="post" class="form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ nxt }}">
+    <label>نام کاربری<input name="username" required></label>
+    <label>رمز<input name="password" type="password" required></label>
+    <button class="btn btn-primary wide">ورود</button>
+  </form>
+</div>
+{% endblock %}

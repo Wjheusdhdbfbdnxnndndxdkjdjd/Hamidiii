@@ -1,0 +1,24 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<h1>فیلم‌ها</h1>
+<form method="get" class="form" style="display:flex;gap:8px;margin:12px 0;max-width:420px">
+  <input name="q" value="{{ q }}" placeholder="جست‌وجوی عنوان">
+  <button class="btn btn-ghost">بگرد</button>
+</form>
+<table class="table">
+  <tr><th></th><th>عنوان</th><th>دسته</th><th>وضعیت</th><th></th></tr>
+  {% for m in movies %}
+  <tr>
+    <td><div class="thumb" {% if m.poster %}style="background-image:url('{{ url_for('poster', name=m.poster) }}')"{% endif %}></div></td>
+    <td>{{ m.title }}</td><td>{{ m.category.name if m.category else '-' }}</td>
+    <td>{{ 'منتشر' if m.published else 'پیش‌نویس' }}</td>
+    <td class="actions">
+      <a class="btn btn-ghost" href="{{ url_for('admin.movie_edit', mid=m.id) }}">ویرایش</a>
+      <form method="post" action="{{ url_for('admin.movie_delete', mid=m.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn-ghost">حذف</button></form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
